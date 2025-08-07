@@ -180,7 +180,6 @@ total_units([counted, T|R], Tot, CO/TCO, UO/TUO, OO/TOO) :- !, %trace,
 total_units(TT, Tot, A, B, C) :-
     !, total_units([counted|TT], TotR, A, B, C), Tot is TotR + 1.
 
-%test(done, _, _, _, _, _, _) :- !.
 test(T, NEx, Idx, Fraction, Unit, PointsIn, PointsOut) :-
         (   NEx == dry, !, Ex = dry, testtimelimitShort(TimeLimit)
         ;   testtimelimit(TimeLimit),
@@ -265,10 +264,9 @@ test(Ex, sSO(Text, Tmplt, Sols)) :- !,
     read_term_from_atom(S, P, [variable_names(Vars)]),
     testCall(Ex, P, S), testSols(Ex, Text, Vars, Sols).
 test(Ex, nSO(Text, Tmplt, N)) :- !,
-    swritef(S, 'setof(%w, (%w), TheList)', [Tmplt, Text]),
+    swritef(S, 'setof(%w, %w, TheList)', [Tmplt, Text]),
     read_term_from_atom(S, P, [variable_names(Vars)]),
     testCall(Ex, P, S), testNSols(Ex, Text, Vars, N).
-test(_, done).
 test(Ex, _) :- failure(Ex, 'INTERN: Test necunoscut').
 
 % Pentru exercițiul Ex, evaluează clauza Do, dată ca termen.

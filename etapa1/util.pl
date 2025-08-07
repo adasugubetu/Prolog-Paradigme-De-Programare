@@ -7,7 +7,7 @@ editall :- forall(member(File, [
 
 
 % lista de poosibile direcții
-directions([n,e,s,w]).
+directions([n,s,e,w]).
 
 % neighbor(+Pos, +Direction, -NeighborPos)
 % Leagă NeighborPos la poziția vecină cu Pos, aflată către direcția Dir
